@@ -144,6 +144,8 @@ class Sha512VarCore(
     VariableOutputCore,
     AlgorithmName,
     Reset {
+    private var blockLenHigh: ULong = 0uL
+
     override val blockSize: Int get() = BLOCK_SIZE
     override val bufferKind: BufferKind get() = Eager
     override val outputSize: Int get() = OUTPUT_SIZE
@@ -151,6 +153,7 @@ class Sha512VarCore(
 
     companion object {
         private const val BLOCK_SIZE: Int = 128
+        private const val BLOCK_BIT_SHIFT: Int = 10
         private const val OUTPUT_SIZE: Int = 64
 
         /** Creates a new core for the given output size (28, 32, 48, or 64 bytes). */
@@ -178,20 +181,20 @@ class Sha512VarCore(
 
     /** Updates the state with whole blocks (each exactly 128 bytes). */
     override fun updateBlocks(blocks: List<Block<*>>) {
-        blockLen += blocks.size.toULong()
+        addBlockCount(blocks.size)
         compress512(state, blocks.toTypedArray())
     }
 
     /** Updates the state with whole blocks (each exactly 128 bytes). */
     fun updateBlocks(blocks: Array<ByteArray>) {
-        blockLen += blocks.size.toULong()
+        addBlockCount(blocks.size)
         compress512(state, blocks)
     }
 
     /** Finalizes the hash with the remaining buffered data and writes the output. */
     override fun finalizeVariableCore(buffer: Buffer<*>, out: Output<*>) {
         val bitLenLow = (buffer.getPos().toULong() + BLOCK_SIZE.toULong() * blockLen) * 8uL
-        padWith128BitLength(buffer.remainingBytes(), buffer.getPos(), 0uL, bitLenLow) { block ->
+        padWith128BitLength(buffer.remainingBytes(), buffer.getPos(), bitLengthHigh(), bitLenLow) { block ->
             compress512(state, arrayOf(block))
         }
         buffer.reset()
@@ -207,7 +210,7 @@ class Sha512VarCore(
      */
     fun finalizeVariableCore(buffer: ByteArray, bufferPos: Int, output: ByteArray) {
         val bitLenLow = (bufferPos.toULong() + BLOCK_SIZE.toULong() * blockLen) * 8uL
-        padWith128BitLength(buffer, bufferPos, 0uL, bitLenLow) { block ->
+        padWith128BitLength(buffer, bufferPos, bitLengthHigh(), bitLenLow) { block ->
             compress512(state, arrayOf(block))
         }
         for (i in state.indices) {
@@ -222,9 +225,22 @@ class Sha512VarCore(
     override fun reset() {
         state = H512_512.copyOf()
         blockLen = 0uL
+        blockLenHigh = 0uL
     }
 
-    fun copy(): Sha512VarCore = Sha512VarCore(state.copyOf(), blockLen)
+    fun copy(): Sha512VarCore =
+        Sha512VarCore(state.copyOf(), blockLen).also {
+            it.blockLenHigh = blockLenHigh
+        }
+
+    private fun addBlockCount(count: Int) {
+        val previous = blockLen
+        blockLen += count.toULong()
+        if (blockLen < previous) blockLenHigh++
+    }
+
+    private fun bitLengthHigh(): ULong =
+        (blockLenHigh shl BLOCK_BIT_SHIFT) or (blockLen shr (ULong.SIZE_BITS - BLOCK_BIT_SHIFT))
 
     /** Returns a copy of the current state. */
     fun stateCopy(): ULongArray = state.copyOf()
