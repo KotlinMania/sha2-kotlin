@@ -51,5 +51,49 @@ mod review {
             let hex: String = out.iter().map(|b| format!("{b:02x}")).collect();
             assert_eq!(hex, "282ed03d2f9e247e73dc25f1c4f4ec8a10fadba8ac4375b0eef32a8fb1d0a1f881d91f0929ecc06a0813dc3ac0f253db15d565b5769c76d2311a359d86b2cc17");
         }
+
+        #[test]
+        fn factory_output_size_contracts() {
+            for size in (0usize..=129).chain(core::iter::once(usize::MAX)) {
+                let result256: Result<Sha256VarCore, InvalidOutputSize> = Sha256VarCore::new(size);
+                let result512: Result<Sha512VarCore, InvalidOutputSize> = Sha512VarCore::new(size);
+                assert_eq!(result256.is_ok(), [28, 32].contains(&size));
+                assert_eq!(result512.is_ok(), [28, 32, 48, 64].contains(&size));
+            }
+        }
+
+        #[test]
+        fn factory_known_answers_for_abc() {
+            for size in [28, 32] {
+                let mut core = Sha256VarCore::new(size).unwrap();
+                let mut buffer = Buffer::<Sha256VarCore>::default();
+                buffer.digest_blocks(b"abc", |_| panic!("unexpected full block"));
+                let mut out = Output::<Sha256VarCore>::default();
+                core.finalize_variable_core(&mut buffer, &mut out);
+                let hex: String = out[..size].iter().map(|b| format!("{b:02x}")).collect();
+                let expected = match size {
+                    28 => "23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7",
+                    32 => "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                    _ => unreachable!(),
+                };
+                assert_eq!(hex, expected);
+            }
+            for size in [28, 32, 48, 64] {
+                let mut core = Sha512VarCore::new(size).unwrap();
+                let mut buffer = Buffer::<Sha512VarCore>::default();
+                buffer.digest_blocks(b"abc", |_| panic!("unexpected full block"));
+                let mut out = Output::<Sha512VarCore>::default();
+                core.finalize_variable_core(&mut buffer, &mut out);
+                let hex: String = out[..size].iter().map(|b| format!("{b:02x}")).collect();
+                let expected = match size {
+                    28 => "4634270f707b6a54daae7530460842e20e37ed265ceee9a43e8924aa",
+                    32 => "53048e2681941ef99b2e29b76b4c7dabe4c2d0c634fc6d46e0e2f13107e7af23",
+                    48 => "cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7",
+                    64 => "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f",
+                    _ => unreachable!(),
+                };
+                assert_eq!(hex, expected);
+            }
+        }
     }
 }

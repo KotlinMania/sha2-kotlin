@@ -53,25 +53,21 @@ class Sha256VarCore(
         private const val OUTPUT_SIZE: Int = 32
 
         /** Creates a new core for the given output size (28 or 32 bytes). */
-        fun create(outputSize: Int): Sha256VarCore {
+        fun new(outputSize: Int): Result<Sha256VarCore> {
             val initialState =
                 when (outputSize) {
                     28 -> H256_224
                     32 -> H256_256
-                    else -> throw IllegalArgumentException("Invalid output size: $outputSize")
+                    else -> return Result.failure(InvalidOutputSize())
                 }
-            return Sha256VarCore(initialState.copyOf(), 0uL)
+            return Result.success(Sha256VarCore(initialState.copyOf(), 0uL))
         }
 
-        fun new(outputSize: Int): Sha256VarCore = create(outputSize)
+        fun create(outputSize: Int): Sha256VarCore =
+            new(outputSize).getOrElse { throw IllegalArgumentException("Invalid output size: $outputSize") }
     }
 
-    override fun new(outputSize: Int): Result<VariableOutputCore> =
-        try {
-            Result.success(create(outputSize))
-        } catch (_: IllegalArgumentException) {
-            Result.failure(InvalidOutputSize())
-        }
+    override fun new(outputSize: Int): Result<VariableOutputCore> = Companion.new(outputSize)
 
     /** Updates the state with whole blocks (each exactly 64 bytes). */
     override fun updateBlocks(blocks: List<Block<*>>) {
@@ -157,27 +153,23 @@ class Sha512VarCore(
         private const val OUTPUT_SIZE: Int = 64
 
         /** Creates a new core for the given output size (28, 32, 48, or 64 bytes). */
-        fun create(outputSize: Int): Sha512VarCore {
+        fun new(outputSize: Int): Result<Sha512VarCore> {
             val initialState =
                 when (outputSize) {
                     28 -> H512_224
                     32 -> H512_256
                     48 -> H512_384
                     64 -> H512_512
-                    else -> throw IllegalArgumentException("Invalid output size: $outputSize")
+                    else -> return Result.failure(InvalidOutputSize())
                 }
-            return Sha512VarCore(initialState.copyOf(), 0uL)
+            return Result.success(Sha512VarCore(initialState.copyOf(), 0uL))
         }
 
-        fun new(outputSize: Int): Sha512VarCore = create(outputSize)
+        fun create(outputSize: Int): Sha512VarCore =
+            new(outputSize).getOrElse { throw IllegalArgumentException("Invalid output size: $outputSize") }
     }
 
-    override fun new(outputSize: Int): Result<VariableOutputCore> =
-        try {
-            Result.success(create(outputSize))
-        } catch (_: IllegalArgumentException) {
-            Result.failure(InvalidOutputSize())
-        }
+    override fun new(outputSize: Int): Result<VariableOutputCore> = Companion.new(outputSize)
 
     /** Updates the state with whole blocks (each exactly 128 bytes). */
     override fun updateBlocks(blocks: List<Block<*>>) {
