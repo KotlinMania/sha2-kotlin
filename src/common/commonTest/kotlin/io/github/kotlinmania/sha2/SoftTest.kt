@@ -155,7 +155,7 @@ class SoftTest {
         block[63] = 0x18
 
         val state = H256_256.copyOf()
-        compress256(state, arrayOf(block))
+        compress256(state, listOf(block))
 
         val expected =
             uintArrayOf(
@@ -181,7 +181,7 @@ class SoftTest {
         block[127] = 0x18
 
         val state = H512_512.copyOf()
-        compress512(state, arrayOf(block))
+        compress512(state, listOf(block))
 
         val expected =
             ulongArrayOf(

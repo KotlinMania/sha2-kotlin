@@ -21,7 +21,7 @@ class Sha512LengthParityTest {
                 core.finalizeVariableCore(buffer, out)
                 assertEquals(0, buffer.getPos())
             } else {
-                core.updateBlocks(blocks)
+                core.updateBlocks(blocks.toList())
                 core.finalizeVariableCore(tail, tail.size, out)
             }
             assertContentEquals(expected.hexToByteArray(), out)
@@ -61,9 +61,9 @@ class Sha512LengthParityTest {
     @Test
     fun copyPreservesTheHighCounterAndIndependentState() {
         val core = Sha512VarCore(H512_512.copyOf(), ULong.MAX_VALUE)
-        core.updateBlocks(arrayOf(ByteArray(128)))
+        core.updateBlocks(listOf(ByteArray(128)))
         val copy = core.copy()
-        core.updateBlocks(arrayOf(ByteArray(128)))
+        core.updateBlocks(listOf(ByteArray(128)))
         val out = ByteArray(64)
         copy.finalizeVariableCore(ByteArray(0), 0, out)
         assertContentEquals("282ed03d2f9e247e73dc25f1c4f4ec8a10fadba8ac4375b0eef32a8fb1d0a1f881d91f0929ecc06a0813dc3ac0f253db15d565b5769c76d2311a359d86b2cc17".hexToByteArray(), out)
@@ -72,7 +72,7 @@ class Sha512LengthParityTest {
     @Test
     fun resetClearsBothCounterWords() {
         val core = Sha512VarCore(H512_512.copyOf(), ULong.MAX_VALUE)
-        core.updateBlocks(arrayOf(ByteArray(128)))
+        core.updateBlocks(listOf(ByteArray(128)))
         core.reset()
         val out = ByteArray(64)
         core.finalizeVariableCore(ByteArray(0), 0, out)

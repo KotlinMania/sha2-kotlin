@@ -32,9 +32,10 @@ typealias OutputSize = Int
  *  Supports initialization only for 28 and 32 byte output sizes,
  *  i.e. 224 and 256 bits respectively.
  */
-class Sha256VarCore(
+class Sha256VarCore private constructor(
     private var state: UIntArray,
     private var blockLen: ULong,
+    private val initialState: UIntArray,
 ) : HashMarker,
     BlockSizeUser,
     BufferKindUser,
@@ -43,6 +44,7 @@ class Sha256VarCore(
     VariableOutputCore,
     AlgorithmName,
     Reset {
+    constructor(state: UIntArray, blockLen: ULong) : this(state, blockLen, state.copyOf())
     override val blockSize: Int get() = BLOCK_SIZE
     override val bufferKind: BufferKind get() = Eager
     override val outputSize: Int get() = OUTPUT_SIZE
@@ -72,12 +74,6 @@ class Sha256VarCore(
     /** Updates the state with whole blocks (each exactly 64 bytes). */
     override fun updateBlocks(blocks: List<Block<*>>) {
         blockLen += blocks.size.toULong()
-        compress256(state, blocks.toTypedArray())
-    }
-
-    /** Updates the state with whole blocks (each exactly 64 bytes). */
-    fun updateBlocks(blocks: Array<ByteArray>) {
-        blockLen += blocks.size.toULong()
         compress256(state, blocks)
     }
 
@@ -85,7 +81,7 @@ class Sha256VarCore(
     override fun finalizeVariableCore(buffer: Buffer<*>, out: Output<*>) {
         val bitLen = (buffer.getPos().toULong() + BLOCK_SIZE.toULong() * blockLen) * 8uL
         buffer.len64PaddingBe(bitLen) { block ->
-            compress256(state, arrayOf(block))
+            compress256(state, listOf(block))
         }
         for (i in state.indices) {
             writeUIntBigEndian(state[i], out, i * UInt.SIZE_BYTES)
@@ -100,7 +96,7 @@ class Sha256VarCore(
     fun finalizeVariableCore(buffer: ByteArray, bufferPos: Int, output: ByteArray) {
         val bitLen = (bufferPos.toULong() + BLOCK_SIZE.toULong() * blockLen) * 8uL
         padWith64BitLength(buffer, bufferPos, bitLen, BLOCK_SIZE) { block ->
-            compress256(state, arrayOf(block))
+            compress256(state, listOf(block))
         }
         for (i in state.indices) {
             writeUIntBigEndian(state[i], output, i * UInt.SIZE_BYTES)
@@ -112,11 +108,11 @@ class Sha256VarCore(
     fun fmt(formatter: Formatter): FmtResult = formatter.writeString("Sha256VarCore { ... }")
 
     override fun reset() {
-        state = H256_256.copyOf()
+        state = initialState.copyOf()
         blockLen = 0uL
     }
 
-    fun copy(): Sha256VarCore = Sha256VarCore(state.copyOf(), blockLen)
+    fun copy(): Sha256VarCore = Sha256VarCore(state.copyOf(), blockLen, initialState.copyOf())
 
     /** Returns a copy of the current state. */
     fun stateCopy(): UIntArray = state.copyOf()
@@ -129,9 +125,10 @@ class Sha256VarCore(
  *  Supports initialization only for 28, 32, 48, and 64 byte output sizes,
  *  i.e. 224, 256, 384, and 512 bits respectively.
  */
-class Sha512VarCore(
+class Sha512VarCore private constructor(
     private var state: ULongArray,
     private var blockLen: ULong,
+    private val initialState: ULongArray,
 ) : HashMarker,
     BlockSizeUser,
     BufferKindUser,
@@ -140,6 +137,7 @@ class Sha512VarCore(
     VariableOutputCore,
     AlgorithmName,
     Reset {
+    constructor(state: ULongArray, blockLen: ULong) : this(state, blockLen, state.copyOf())
     private var blockLenHigh: ULong = 0uL
 
     override val blockSize: Int get() = BLOCK_SIZE
@@ -174,12 +172,6 @@ class Sha512VarCore(
     /** Updates the state with whole blocks (each exactly 128 bytes). */
     override fun updateBlocks(blocks: List<Block<*>>) {
         addBlockCount(blocks.size)
-        compress512(state, blocks.toTypedArray())
-    }
-
-    /** Updates the state with whole blocks (each exactly 128 bytes). */
-    fun updateBlocks(blocks: Array<ByteArray>) {
-        addBlockCount(blocks.size)
         compress512(state, blocks)
     }
 
@@ -187,7 +179,7 @@ class Sha512VarCore(
     override fun finalizeVariableCore(buffer: Buffer<*>, out: Output<*>) {
         val bitLenLow = (buffer.getPos().toULong() + BLOCK_SIZE.toULong() * blockLen) * 8uL
         padWith128BitLength(buffer.remainingBytes(), buffer.getPos(), bitLengthHigh(), bitLenLow) { block ->
-            compress512(state, arrayOf(block))
+            compress512(state, listOf(block))
         }
         buffer.reset()
         for (i in state.indices) {
@@ -203,7 +195,7 @@ class Sha512VarCore(
     fun finalizeVariableCore(buffer: ByteArray, bufferPos: Int, output: ByteArray) {
         val bitLenLow = (bufferPos.toULong() + BLOCK_SIZE.toULong() * blockLen) * 8uL
         padWith128BitLength(buffer, bufferPos, bitLengthHigh(), bitLenLow) { block ->
-            compress512(state, arrayOf(block))
+            compress512(state, listOf(block))
         }
         for (i in state.indices) {
             writeULongBigEndian(state[i], output, i * ULong.SIZE_BYTES)
@@ -215,13 +207,13 @@ class Sha512VarCore(
     fun fmt(formatter: Formatter): FmtResult = formatter.writeString("Sha512VarCore { ... }")
 
     override fun reset() {
-        state = H512_512.copyOf()
+        state = initialState.copyOf()
         blockLen = 0uL
         blockLenHigh = 0uL
     }
 
     fun copy(): Sha512VarCore =
-        Sha512VarCore(state.copyOf(), blockLen).also {
+        Sha512VarCore(state.copyOf(), blockLen, initialState.copyOf()).also {
             it.blockLenHigh = blockLenHigh
         }
 

@@ -396,14 +396,14 @@ private class Sha256Engine(
             offset += take
             remaining -= take
             if (bufferPos == SHA256_BLOCK_SIZE) {
-                compress256(state, arrayOf(buffer.copyOf()))
+                compress256(state, listOf(buffer.copyOf()))
                 buffer.fill(0)
                 bufferPos = 0
             }
         }
 
         while (remaining >= SHA256_BLOCK_SIZE) {
-            compress256(state, arrayOf(data.copyOfRange(offset, offset + SHA256_BLOCK_SIZE)))
+            compress256(state, listOf(data.copyOfRange(offset, offset + SHA256_BLOCK_SIZE)))
             offset += SHA256_BLOCK_SIZE
             remaining -= SHA256_BLOCK_SIZE
         }
@@ -417,7 +417,7 @@ private class Sha256Engine(
     fun finalize(): ByteArray {
         val finalState = state.copyOf()
         padWith64BitLength(buffer, bufferPos, bitLength, SHA256_BLOCK_SIZE) { block ->
-            compress256(finalState, arrayOf(block))
+            compress256(finalState, listOf(block))
         }
         return encodeUIntState(finalState, digestSize)
     }
@@ -471,14 +471,14 @@ private class Sha512Engine(
             offset += take
             remaining -= take
             if (bufferPos == SHA512_BLOCK_SIZE) {
-                compress512(state, arrayOf(buffer.copyOf()))
+                compress512(state, listOf(buffer.copyOf()))
                 buffer.fill(0)
                 bufferPos = 0
             }
         }
 
         while (remaining >= SHA512_BLOCK_SIZE) {
-            compress512(state, arrayOf(data.copyOfRange(offset, offset + SHA512_BLOCK_SIZE)))
+            compress512(state, listOf(data.copyOfRange(offset, offset + SHA512_BLOCK_SIZE)))
             offset += SHA512_BLOCK_SIZE
             remaining -= SHA512_BLOCK_SIZE
         }
@@ -492,7 +492,7 @@ private class Sha512Engine(
     fun finalize(): ByteArray {
         val finalState = state.copyOf()
         padWith128BitLength(buffer, bufferPos, bitLengthHigh, bitLengthLow) { block ->
-            compress512(finalState, arrayOf(block))
+            compress512(finalState, listOf(block))
         }
         return encodeULongState(finalState, digestSize)
     }

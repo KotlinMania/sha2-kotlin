@@ -1,4 +1,3 @@
-// port-lint: tests tests/mod.rs
 @file:OptIn(ExperimentalStdlibApi::class)
 
 package io.github.kotlinmania.sha2

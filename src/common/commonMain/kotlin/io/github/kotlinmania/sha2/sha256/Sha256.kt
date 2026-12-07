@@ -15,9 +15,9 @@ package io.github.kotlinmania.sha2.sha256
  *  This is a low-level "hazmat" API which provides direct access to the core
  *  functionality of SHA-256.
  */
-fun compress256(state: UIntArray, blocks: Array<ByteArray>) {
+fun compress256(state: UIntArray, blocks: List<ByteArray>) {
     // SAFETY note from upstream: `GenericArray<u8, U64>` and `[u8; 64]` have
     // exactly the same memory layout. The Kotlin port takes `ByteArray`
     // blocks directly and therefore needs no reinterpretation.
-    Soft.compress(state, blocks)
+    Soft.compress(state, blocks.toTypedArray())
 }
