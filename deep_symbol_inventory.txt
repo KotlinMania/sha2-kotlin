@@ -1,0 +1,194 @@
+
+=== Complete Source Symbol Inventory ===
+Types, API declarations, functions, properties/constants, enum variants and aliases.
+Name/owner presence is distinct from parameter/body/overload parity reported above. Parser warnings remain review requirements.
+PRESENT property STATE_LEN at tmp/sha2/src/consts.rs:3 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:4
+PRESENT property BLOCK_LEN at tmp/sha2/src/consts.rs:4 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:5
+PRESENT type_alias State256 at tmp/sha2/src/consts.rs:6 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:7
+PRESENT type_alias State512 at tmp/sha2/src/consts.rs:7 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:8
+PRESENT property K32 at tmp/sha2/src/consts.rs:10 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:11
+PRESENT property K32X4 at tmp/sha2/src/consts.rs:22 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:80
+PRESENT property K64 at tmp/sha2/src/consts.rs:42 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:101
+PRESENT property K64X2 at tmp/sha2/src/consts.rs:66 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:186
+PRESENT property H256_224 at tmp/sha2/src/consts.rs:79 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:230
+PRESENT property H256_256 at tmp/sha2/src/consts.rs:84 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:242
+PRESENT property H512_224 at tmp/sha2/src/consts.rs:89 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:254
+PRESENT property H512_256 at tmp/sha2/src/consts.rs:94 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:266
+PRESENT property H512_384 at tmp/sha2/src/consts.rs:99 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:278
+PRESENT property H512_512 at tmp/sha2/src/consts.rs:104 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/Consts.kt:290
+PRESENT type Sha256VarCore at tmp/sha2/src/core_api.rs:18 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:35
+PRESENT type_alias BlockSize at tmp/sha2/src/core_api.rs:26 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:26
+PRESENT type_alias BufferKind at tmp/sha2/src/core_api.rs:30 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:27
+MISSING_SYMBOL function update_blocks at tmp/sha2/src/core_api.rs:35
+PRESENT type_alias OutputSize at tmp/sha2/src/core_api.rs:42 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:28
+MISSING_SYMBOL property TRUNC_SIDE at tmp/sha2/src/core_api.rs:46
+MISSING_SYMBOL function new at tmp/sha2/src/core_api.rs:49
+MISSING_SYMBOL function finalize_variable_core at tmp/sha2/src/core_api.rs:60
+MISSING_SYMBOL function write_alg_name at tmp/sha2/src/core_api.rs:73
+MISSING_SYMBOL function fmt at tmp/sha2/src/core_api.rs:80
+PRESENT type Sha512VarCore at tmp/sha2/src/core_api.rs:90 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:136
+PRESENT type_alias BlockSize at tmp/sha2/src/core_api.rs:98 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:26
+PRESENT type_alias BufferKind at tmp/sha2/src/core_api.rs:102 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:27
+MISSING_SYMBOL function update_blocks at tmp/sha2/src/core_api.rs:107
+PRESENT type_alias OutputSize at tmp/sha2/src/core_api.rs:114 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:28
+MISSING_SYMBOL property TRUNC_SIDE at tmp/sha2/src/core_api.rs:118
+MISSING_SYMBOL function new at tmp/sha2/src/core_api.rs:121
+MISSING_SYMBOL function finalize_variable_core at tmp/sha2/src/core_api.rs:134
+MISSING_SYMBOL function write_alg_name at tmp/sha2/src/core_api.rs:147
+MISSING_SYMBOL function fmt at tmp/sha2/src/core_api.rs:154
+EXTRA_TARGET_SYMBOL property Sha256VarCore::state at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:36
+EXTRA_TARGET_SYMBOL property Sha256VarCore::blockLen at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:37
+EXTRA_TARGET_SYMBOL property Sha256VarCore::blockSize at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:46
+EXTRA_TARGET_SYMBOL property Sha256VarCore::bufferKind at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:47
+EXTRA_TARGET_SYMBOL property Sha256VarCore::outputSize at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:48
+EXTRA_TARGET_SYMBOL property Sha256VarCore::truncSide at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:49
+EXTRA_TARGET_SYMBOL property Sha256VarCore::Companion::BLOCK_SIZE at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:52
+EXTRA_TARGET_SYMBOL property Sha256VarCore::Companion::OUTPUT_SIZE at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:53
+EXTRA_TARGET_SYMBOL function Sha256VarCore::Companion::create at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:56
+EXTRA_TARGET_SYMBOL function Sha256VarCore::Companion::new at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:66
+EXTRA_TARGET_SYMBOL function Sha256VarCore::new at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:69
+EXTRA_TARGET_SYMBOL function Sha256VarCore::updateBlocks at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:77
+EXTRA_TARGET_SYMBOL function Sha256VarCore::updateBlocks at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:83
+EXTRA_TARGET_SYMBOL function Sha256VarCore::finalizeVariableCore at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:89
+EXTRA_TARGET_SYMBOL function Sha256VarCore::finalizeVariableCore at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:104
+EXTRA_TARGET_SYMBOL function Sha256VarCore::writeAlgName at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:114
+EXTRA_TARGET_SYMBOL function Sha256VarCore::fmt at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:116
+EXTRA_TARGET_SYMBOL function Sha256VarCore::reset at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:118
+EXTRA_TARGET_SYMBOL function Sha256VarCore::copy at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:123
+EXTRA_TARGET_SYMBOL function Sha256VarCore::stateCopy at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:126
+EXTRA_TARGET_SYMBOL function Sha256VarCore::toString at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:128
+EXTRA_TARGET_SYMBOL property Sha512VarCore::state at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:137
+EXTRA_TARGET_SYMBOL property Sha512VarCore::blockLen at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:138
+EXTRA_TARGET_SYMBOL property Sha512VarCore::blockSize at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:147
+EXTRA_TARGET_SYMBOL property Sha512VarCore::bufferKind at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:148
+EXTRA_TARGET_SYMBOL property Sha512VarCore::outputSize at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:149
+EXTRA_TARGET_SYMBOL property Sha512VarCore::truncSide at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:150
+EXTRA_TARGET_SYMBOL property Sha512VarCore::Companion::BLOCK_SIZE at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:153
+EXTRA_TARGET_SYMBOL property Sha512VarCore::Companion::OUTPUT_SIZE at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:154
+EXTRA_TARGET_SYMBOL function Sha512VarCore::Companion::create at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:157
+EXTRA_TARGET_SYMBOL function Sha512VarCore::Companion::new at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:169
+EXTRA_TARGET_SYMBOL function Sha512VarCore::new at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:172
+EXTRA_TARGET_SYMBOL function Sha512VarCore::updateBlocks at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:180
+EXTRA_TARGET_SYMBOL function Sha512VarCore::updateBlocks at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:186
+EXTRA_TARGET_SYMBOL function Sha512VarCore::finalizeVariableCore at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:192
+EXTRA_TARGET_SYMBOL function Sha512VarCore::finalizeVariableCore at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:208
+EXTRA_TARGET_SYMBOL function Sha512VarCore::writeAlgName at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:218
+EXTRA_TARGET_SYMBOL function Sha512VarCore::fmt at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:220
+EXTRA_TARGET_SYMBOL function Sha512VarCore::reset at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:222
+EXTRA_TARGET_SYMBOL function Sha512VarCore::copy at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:227
+EXTRA_TARGET_SYMBOL function Sha512VarCore::stateCopy at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:230
+EXTRA_TARGET_SYMBOL function Sha512VarCore::toString at src/commonMain/kotlin/io/github/kotlinmania/sha2/CoreApi.kt:232
+MISSING_FILE lib.rs
+MISSING_SYMBOL type_alias Sha224 at tmp/sha2/src/lib.rs:100
+MISSING_SYMBOL type_alias Sha256 at tmp/sha2/src/lib.rs:102
+MISSING_SYMBOL type_alias Sha512_224 at tmp/sha2/src/lib.rs:104
+MISSING_SYMBOL type_alias Sha512_256 at tmp/sha2/src/lib.rs:106
+MISSING_SYMBOL type_alias Sha384 at tmp/sha2/src/lib.rs:108
+MISSING_SYMBOL type_alias Sha512 at tmp/sha2/src/lib.rs:110
+PRESENT function compress256 at tmp/sha2/src/sha256.rs:37 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Sha256.kt:18
+MISSING_SYMBOL function compress at tmp/sha2/src/sha256/aarch64.rs:13
+MISSING_SYMBOL function sha256_compress at tmp/sha2/src/sha256/aarch64.rs:24
+MISSING_SYMBOL function vsha256hq_u32 at tmp/sha2/src/sha256/aarch64.rs:110
+MISSING_SYMBOL function vsha256h2q_u32 at tmp/sha2/src/sha256/aarch64.rs:124
+MISSING_SYMBOL function vsha256su0q_u32 at tmp/sha2/src/sha256/aarch64.rs:138
+MISSING_SYMBOL function vsha256su1q_u32 at tmp/sha2/src/sha256/aarch64.rs:148
+EXTRA_TARGET_SYMBOL type Aarch64 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Aarch64.kt:15
+EXTRA_TARGET_SYMBOL function Aarch64::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Aarch64.kt:16
+MISSING_SYMBOL function compress at tmp/sha2/src/sha256/loongarch64_asm.rs:81
+EXTRA_TARGET_SYMBOL type Loongarch64Asm at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Loongarch64Asm.kt:10
+EXTRA_TARGET_SYMBOL function Loongarch64Asm::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Loongarch64Asm.kt:11
+MISSING_SYMBOL function shl at tmp/sha2/src/sha256/soft.rs:6
+MISSING_SYMBOL function shr at tmp/sha2/src/sha256/soft.rs:11
+MISSING_SYMBOL function or at tmp/sha2/src/sha256/soft.rs:16
+MISSING_SYMBOL function xor at tmp/sha2/src/sha256/soft.rs:21
+MISSING_SYMBOL function add at tmp/sha2/src/sha256/soft.rs:26
+MISSING_SYMBOL function sha256load at tmp/sha2/src/sha256/soft.rs:35
+MISSING_SYMBOL function sha256swap at tmp/sha2/src/sha256/soft.rs:39
+MISSING_SYMBOL function sha256msg1 at tmp/sha2/src/sha256/soft.rs:43
+MISSING_SYMBOL function sha256msg2 at tmp/sha2/src/sha256/soft.rs:56
+MISSING_SYMBOL function sha256_digest_round_x2 at tmp/sha2/src/sha256/soft.rs:74
+MISSING_SYMBOL function schedule at tmp/sha2/src/sha256/soft.rs:137
+MISSING_SYMBOL function sha256_digest_block_u32 at tmp/sha2/src/sha256/soft.rs:165
+MISSING_SYMBOL function compress at tmp/sha2/src/sha256/soft.rs:206
+EXTRA_TARGET_SYMBOL type Soft at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:7
+EXTRA_TARGET_SYMBOL function Soft::shl at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:8
+EXTRA_TARGET_SYMBOL function Soft::shr at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:11
+EXTRA_TARGET_SYMBOL function Soft::or at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:14
+EXTRA_TARGET_SYMBOL function Soft::xor at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:17
+EXTRA_TARGET_SYMBOL function Soft::add at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:20
+EXTRA_TARGET_SYMBOL function Soft::sha256load at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:23
+EXTRA_TARGET_SYMBOL function Soft::sha256swap at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:26
+EXTRA_TARGET_SYMBOL function Soft::sha256msg1 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:29
+EXTRA_TARGET_SYMBOL function Soft::sha256msg2 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:41
+EXTRA_TARGET_SYMBOL function Soft::sha256DigestRoundX2 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:59
+EXTRA_TARGET_SYMBOL function Soft::schedule at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:104
+EXTRA_TARGET_SYMBOL function Soft::sha256DigestBlockU32 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:112
+EXTRA_TARGET_SYMBOL function Soft::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/Soft.kt:178
+MISSING_SYMBOL function to_u32s at tmp/sha2/src/sha256/soft_compact.rs:3
+MISSING_SYMBOL function compress_u32 at tmp/sha2/src/sha256/soft_compact.rs:13
+MISSING_SYMBOL function compress at tmp/sha2/src/sha256/soft_compact.rs:62
+EXTRA_TARGET_SYMBOL type SoftCompact at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/SoftCompact.kt:6
+EXTRA_TARGET_SYMBOL function SoftCompact::toU32s at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/SoftCompact.kt:7
+EXTRA_TARGET_SYMBOL function SoftCompact::compressU32 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/SoftCompact.kt:19
+EXTRA_TARGET_SYMBOL function SoftCompact::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/SoftCompact.kt:68
+MISSING_SYMBOL function schedule at tmp/sha2/src/sha256/x86.rs:10
+MISSING_SYMBOL function digest_blocks at tmp/sha2/src/sha256/x86.rs:42
+MISSING_SYMBOL function compress at tmp/sha2/src/sha256/x86.rs:102
+EXTRA_TARGET_SYMBOL type X86 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/X86.kt:11
+EXTRA_TARGET_SYMBOL function X86::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha256/X86.kt:12
+PRESENT function compress512 at tmp/sha2/src/sha512.rs:39 -> src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Sha512.kt:18
+MISSING_SYMBOL function compress at tmp/sha2/src/sha512/aarch64.rs:9
+MISSING_SYMBOL function sha512_compress at tmp/sha2/src/sha512/aarch64.rs:20
+MISSING_SYMBOL function vsha512hq_u64 at tmp/sha2/src/sha512/aarch64.rs:186
+MISSING_SYMBOL function vsha512h2q_u64 at tmp/sha2/src/sha512/aarch64.rs:200
+MISSING_SYMBOL function vsha512su0q_u64 at tmp/sha2/src/sha512/aarch64.rs:214
+MISSING_SYMBOL function vsha512su1q_u64 at tmp/sha2/src/sha512/aarch64.rs:224
+EXTRA_TARGET_SYMBOL type Aarch64 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Aarch64.kt:14
+EXTRA_TARGET_SYMBOL function Aarch64::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Aarch64.kt:15
+MISSING_SYMBOL function compress at tmp/sha2/src/sha512/loongarch64_asm.rs:80
+EXTRA_TARGET_SYMBOL type Loongarch64Asm at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Loongarch64Asm.kt:10
+EXTRA_TARGET_SYMBOL function Loongarch64Asm::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Loongarch64Asm.kt:11
+MISSING_SYMBOL function add at tmp/sha2/src/sha512/soft.rs:5
+MISSING_SYMBOL function sha512load at tmp/sha2/src/sha512/soft.rs:10
+MISSING_SYMBOL function sha512_schedule_x2 at tmp/sha2/src/sha512/soft.rs:15
+MISSING_SYMBOL function sha512_digest_round at tmp/sha2/src/sha512/soft.rs:44
+MISSING_SYMBOL function sha512_digest_block_u64 at tmp/sha2/src/sha512/soft.rs:98
+MISSING_SYMBOL function compress at tmp/sha2/src/sha512/soft.rs:203
+EXTRA_TARGET_SYMBOL type Soft at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Soft.kt:7
+EXTRA_TARGET_SYMBOL function Soft::add at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Soft.kt:8
+EXTRA_TARGET_SYMBOL function Soft::sha512load at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Soft.kt:12
+EXTRA_TARGET_SYMBOL function Soft::sha512ScheduleX2 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Soft.kt:16
+EXTRA_TARGET_SYMBOL function Soft::sha512DigestRound at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Soft.kt:40
+EXTRA_TARGET_SYMBOL function Soft::sha512DigestBlockU64 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Soft.kt:76
+EXTRA_TARGET_SYMBOL function Soft::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/Soft.kt:186
+MISSING_SYMBOL function to_u64s at tmp/sha2/src/sha512/soft_compact.rs:3
+MISSING_SYMBOL function compress_u64 at tmp/sha2/src/sha512/soft_compact.rs:13
+MISSING_SYMBOL function compress at tmp/sha2/src/sha512/soft_compact.rs:62
+EXTRA_TARGET_SYMBOL type SoftCompact at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/SoftCompact.kt:6
+EXTRA_TARGET_SYMBOL function SoftCompact::toU64s at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/SoftCompact.kt:7
+EXTRA_TARGET_SYMBOL function SoftCompact::compressU64 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/SoftCompact.kt:23
+EXTRA_TARGET_SYMBOL function SoftCompact::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/SoftCompact.kt:72
+MISSING_SYMBOL function compress at tmp/sha2/src/sha512/x86.rs:16
+MISSING_SYMBOL function sha512_compress_x86_64_avx2 at tmp/sha2/src/sha512/x86.rs:29
+MISSING_SYMBOL function sha512_compress_x86_64_avx at tmp/sha2/src/sha512/x86.rs:58
+MISSING_SYMBOL function load_data_avx at tmp/sha2/src/sha512/x86.rs:71
+MISSING_SYMBOL function load_data_avx2 at tmp/sha2/src/sha512/x86.rs:93
+MISSING_SYMBOL function rounds_0_63_avx at tmp/sha2/src/sha512/x86.rs:126
+MISSING_SYMBOL function rounds_0_63_avx2 at tmp/sha2/src/sha512/x86.rs:147
+MISSING_SYMBOL function rounds_64_79 at tmp/sha2/src/sha512/x86.rs:175
+MISSING_SYMBOL function process_second_block at tmp/sha2/src/sha512/x86.rs:183
+MISSING_SYMBOL function sha_round at tmp/sha2/src/sha512/x86.rs:190
+MISSING_SYMBOL function accumulate_state at tmp/sha2/src/sha512/x86.rs:240
+MISSING_SYMBOL function cast_ms at tmp/sha2/src/sha512/x86.rs:340
+MISSING_SYMBOL function cast_rs at tmp/sha2/src/sha512/x86.rs:345
+MISSING_SYMBOL type_alias State at tmp/sha2/src/sha512/x86.rs:349
+MISSING_SYMBOL type_alias MsgSchedule at tmp/sha2/src/sha512/x86.rs:350
+MISSING_SYMBOL type_alias RoundStates at tmp/sha2/src/sha512/x86.rs:351
+MISSING_SYMBOL property SHA512_BLOCK_BYTE_LEN at tmp/sha2/src/sha512/x86.rs:353
+MISSING_SYMBOL property SHA512_ROUNDS_NUM at tmp/sha2/src/sha512/x86.rs:354
+MISSING_SYMBOL property SHA512_HASH_BYTE_LEN at tmp/sha2/src/sha512/x86.rs:355
+MISSING_SYMBOL property SHA512_HASH_WORDS_NUM at tmp/sha2/src/sha512/x86.rs:356
+MISSING_SYMBOL property SHA512_BLOCK_WORDS_NUM at tmp/sha2/src/sha512/x86.rs:357
+EXTRA_TARGET_SYMBOL type X86 at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/X86.kt:11
+EXTRA_TARGET_SYMBOL function X86::compress at src/commonMain/kotlin/io/github/kotlinmania/sha2/sha512/X86.kt:12
+Inventory totals: present=24, declaration_only=0, missing=81

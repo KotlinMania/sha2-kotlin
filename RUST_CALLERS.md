@@ -16,15 +16,15 @@ For every Rust crate this repo owns (under `tmp/`), this file lists every **cros
 
 | package | module | inbound use sites | distinct caller crates | distinct caller repos | codex sites |
 |---|---|---:|---:|---:|---:|
-| `sha2` | `sha2` | 63 | 20 | 11 | 18 |
+| `sha2` | `sha2` | 69 | 22 | 12 | 18 |
 
 ## `sha2`
 
-### Inbound symbols (6 distinct, 63 total `use` sites)
+### Inbound symbols (6 distinct, 69 total `use` sites)
 
 Sorted by codex demand, then total demand. The first symbols are the priority queue for porting `sha2`.
 
-#### `sha2::Sha256` — 27 site(s) (9 codex, 18 other, 18 caller crates)
+#### `sha2::Sha256` — 30 site(s) (9 codex, 21 other, 20 caller crates)
 
 - ✅ `codex-kotlin/codex-app-server` `tests/suite/v2/connection_handling_websocket.rs:27` — `use sha2::Sha256`
 - ✅ `codex-kotlin/codex-app-server-transport` `src/transport/auth.rs:15` — `use sha2::Sha256`
@@ -38,9 +38,9 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `age-kotlin/age` `src/primitives.rs:9` — `use sha2::Sha256`
 - `age-kotlin/age` `src/ssh.rs:15` — `use sha2::Sha256`
 - `age-kotlin/age` `src/ssh/identity.rs:17` — `use sha2::Sha256`
-- _… and 15 more site(s)._
+- _… and 18 more site(s)._
 
-#### `sha2::Digest` — 22 site(s) (8 codex, 14 other, 17 caller crates)
+#### `sha2::Digest` — 25 site(s) (8 codex, 17 other, 19 caller crates)
 
 - ✅ `codex-kotlin/codex-agent-identity` `src/lib.rs:30` — `use sha2::Digest as _`
 - ✅ `codex-kotlin/codex-app-server-transport` `src/transport/auth.rs:14` — `use sha2::Digest`
@@ -54,7 +54,7 @@ Sorted by codex demand, then total demand. The first symbols are the priority qu
 - `age-kotlin/age` `src/ssh/identity.rs:17` — `use sha2::Digest`
 - `age-kotlin/age` `tests/testkit.rs:14` — `use sha2::Digest`
 - `aws-config-kotlin/aws-config` `src/login/cache.rs:15` — `use sha2::Digest`
-- _… and 10 more site(s)._
+- _… and 13 more site(s)._
 
 #### `sha2::Sha512` — 11 site(s) (1 codex, 10 other, 4 caller crates)
 
