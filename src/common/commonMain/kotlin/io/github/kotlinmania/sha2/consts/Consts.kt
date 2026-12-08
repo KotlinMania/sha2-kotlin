@@ -31,14 +31,14 @@ public val K64: ULongArray = ulongArrayOf(0x428a2f98d728ae22uL, 0x7137449123ef65
  */
 public val K64X2: List<ULongArray> = listOf(ulongArrayOf(K64[1], K64[0]), ulongArrayOf(K64[3], K64[2]), ulongArrayOf(K64[5], K64[4]), ulongArrayOf(K64[7], K64[6]), ulongArrayOf(K64[9], K64[8]), ulongArrayOf(K64[11], K64[10]), ulongArrayOf(K64[13], K64[12]), ulongArrayOf(K64[15], K64[14]), ulongArrayOf(K64[17], K64[16]), ulongArrayOf(K64[19], K64[18]), ulongArrayOf(K64[21], K64[20]), ulongArrayOf(K64[23], K64[22]), ulongArrayOf(K64[25], K64[24]), ulongArrayOf(K64[27], K64[26]), ulongArrayOf(K64[29], K64[28]), ulongArrayOf(K64[31], K64[30]), ulongArrayOf(K64[33], K64[32]), ulongArrayOf(K64[35], K64[34]), ulongArrayOf(K64[37], K64[36]), ulongArrayOf(K64[39], K64[38]), ulongArrayOf(K64[41], K64[40]), ulongArrayOf(K64[43], K64[42]), ulongArrayOf(K64[45], K64[44]), ulongArrayOf(K64[47], K64[46]), ulongArrayOf(K64[49], K64[48]), ulongArrayOf(K64[51], K64[50]), ulongArrayOf(K64[53], K64[52]), ulongArrayOf(K64[55], K64[54]), ulongArrayOf(K64[57], K64[56]), ulongArrayOf(K64[59], K64[58]), ulongArrayOf(K64[61], K64[60]), ulongArrayOf(K64[63], K64[62]), ulongArrayOf(K64[65], K64[64]), ulongArrayOf(K64[67], K64[66]), ulongArrayOf(K64[69], K64[68]), ulongArrayOf(K64[71], K64[70]), ulongArrayOf(K64[73], K64[72]), ulongArrayOf(K64[75], K64[74]), ulongArrayOf(K64[77], K64[76]), ulongArrayOf(K64[79], K64[78]))
 
-public val H256_224: State256 = listOf(0xc1059ed8u, 0x367cd507u, 0x3070dd17u, 0xf70e5939u, 0xffc00b31u, 0x68581511u, 0x64f98fa7u, 0xbefa4fa4u)
+public val H256_224: State256 = uintArrayOf(0xc1059ed8u, 0x367cd507u, 0x3070dd17u, 0xf70e5939u, 0xffc00b31u, 0x68581511u, 0x64f98fa7u, 0xbefa4fa4u)
 
-public val H256_256: State256 = listOf(0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au, 0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u)
+public val H256_256: State256 = uintArrayOf(0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au, 0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u)
 
-public val H512_224: State512 = listOf(0x8c3d37c819544da2uL, 0x73e1996689dcd4d6uL, 0x1dfab7ae32ff9c82uL, 0x679dd514582f9fcfuL, 0x0f6d2b697bd44da8uL, 0x77e36f7304c48942uL, 0x3f9d85a86a1d36c8uL, 0x1112e6ad91d692a1uL)
+public val H512_224: State512 = ulongArrayOf(0x8c3d37c819544da2uL, 0x73e1996689dcd4d6uL, 0x1dfab7ae32ff9c82uL, 0x679dd514582f9fcfuL, 0x0f6d2b697bd44da8uL, 0x77e36f7304c48942uL, 0x3f9d85a86a1d36c8uL, 0x1112e6ad91d692a1uL)
 
-public val H512_256: State512 = listOf(0x22312194fc2bf72cuL, 0x9f555fa3c84c64c2uL, 0x2393b86b6f53b151uL, 0x963877195940eabduL, 0x96283ee2a88effe3uL, 0xbe5e1e2553863992uL, 0x2b0199fc2c85b8aauL, 0x0eb72ddc81c52ca2uL)
+public val H512_256: State512 = ulongArrayOf(0x22312194fc2bf72cuL, 0x9f555fa3c84c64c2uL, 0x2393b86b6f53b151uL, 0x963877195940eabduL, 0x96283ee2a88effe3uL, 0xbe5e1e2553863992uL, 0x2b0199fc2c85b8aauL, 0x0eb72ddc81c52ca2uL)
 
-public val H512_384: State512 = listOf(0xcbbb9d5dc1059ed8uL, 0x629a292a367cd507uL, 0x9159015a3070dd17uL, 0x152fecd8f70e5939uL, 0x67332667ffc00b31uL, 0x8eb44a8768581511uL, 0xdb0c2e0d64f98fa7uL, 0x47b5481dbefa4fa4uL)
+public val H512_384: State512 = ulongArrayOf(0xcbbb9d5dc1059ed8uL, 0x629a292a367cd507uL, 0x9159015a3070dd17uL, 0x152fecd8f70e5939uL, 0x67332667ffc00b31uL, 0x8eb44a8768581511uL, 0xdb0c2e0d64f98fa7uL, 0x47b5481dbefa4fa4uL)
 
-public val H512_512: State512 = listOf(0x6a09e667f3bcc908uL, 0xbb67ae8584caa73buL, 0x3c6ef372fe94f82buL, 0xa54ff53a5f1d36f1uL, 0x510e527fade682d1uL, 0x9b05688c2b3e6c1fuL, 0x1f83d9abfb41bd6buL, 0x5be0cd19137e2179uL)
+public val H512_512: State512 = ulongArrayOf(0x6a09e667f3bcc908uL, 0xbb67ae8584caa73buL, 0x3c6ef372fe94f82buL, 0xa54ff53a5f1d36f1uL, 0x510e527fade682d1uL, 0x9b05688c2b3e6c1fuL, 0x1f83d9abfb41bd6buL, 0x5be0cd19137e2179uL)
