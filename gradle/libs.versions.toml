@@ -11,7 +11,8 @@ ktlintEngine = "1.8.0"
 kotlinxBenchmark = "0.5.0"
 
 androidxTestRunner = "1.7.0"
-digest = "0.1.0"
+digest = "0.1.1"
+rustLang = "0.3.5"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -28,11 +29,25 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 digest-kotlin = { module = "io.github.kotlinmania:digest-kotlin", version.ref = "digest" }
+rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
 
 [bundles]
 sha2-commonMain = [
   "digest-kotlin",
+  "rust-lang-kotlin",
 ]
 sha2-commonMainApi = [
   "digest-kotlin",
+]
+sha2-kotlin-asm-featureMain = [
+  "rust-lang-kotlin",
+]
+sha2-kotlin-force-soft-featureMain = [
+  "rust-lang-kotlin",
+]
+sha2-kotlin-force-soft-compact-featureMain = [
+  "rust-lang-kotlin",
+]
+sha2-kotlin-without-force-soft-compact-force-soft-featureMain = [
+  "rust-lang-kotlin",
 ]
