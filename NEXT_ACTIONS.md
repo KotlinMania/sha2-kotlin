@@ -4,14 +4,14 @@ Based on AST analysis, here are the concrete next steps.
 
 ## Summary
 
-- **Files Present:** 14/15 (93.3%)
-- **Function parity:** 46/70 matched (target 72) — 65.7%
-- **Class/type parity:** 7/10 matched (target 17) — 70.0%
-- **Combined symbol parity:** 53/80 matched (target 89) — 66.2%
-- **Average inline-code cosine:** 0.23 (function body across 14 matched files)
-- **Average documentation cosine:** 0.57 (doc text across 14 matched files)
+- **Files Present:** 4/15 (26.7%)
+- **Function parity:** 12/70 matched (target 14) — 17.1%
+- **Class/type parity:** 4/10 matched (target 4) — 40.0%
+- **Combined symbol parity:** 16/80 matched (target 18) — 20.0%
+- **Average inline-code cosine:** 0.43 (function body across 4 matched files)
+- **Average documentation cosine:** 1.00 (doc text across 4 matched files)
 - **Cheat-zeroed Files:** 0
-- **Critical Issues:** 13 files with <0.60 function similarity
+- **Critical Issues:** 3 files with <0.60 function similarity
 - **Needs Review:** 0 files with 0.60-0.84 function similarity
 - **Excellent:** 1 files with >=0.85 function similarity
 
@@ -29,108 +29,20 @@ No missing high-value files detected.
 
 Every matched file is listed below with function and type symbol parity.
 
-### 1. sha512.x86
+### 1. core_api
 
-- **Target:** `sha512.X86`
-- **Similarity:** 0.02
+- **Target:** `coreapi.CoreApi`
+- **Similarity:** 0.28
 - **Dependents:** 0
-- **Priority Score:** 151609.8
-- **Functions:** 1/13 matched (target 1)
-- **Missing functions:** `sha512_compress_x86_64_avx2`, `sha512_compress_x86_64_avx`, `load_data_avx`, `load_data_avx2`, `rounds_0_63_avx`, `rounds_0_63_avx2`, `rounds_64_79`, `process_second_block`, `sha_round`, `accumulate_state`, `cast_ms`, `cast_rs`
-- **Types:** 0/3 matched (target 1)
-- **Missing types:** `State`, `MsgSchedule`, `RoundStates`
-
-### 2. sha256.aarch64
-
-- **Target:** `sha256.Aarch64`
-- **Similarity:** 0.05
-- **Dependents:** 0
-- **Priority Score:** 50609.5
-- **Functions:** 1/6 matched (target 1)
-- **Missing functions:** `sha256_compress`, `vsha256hq_u32`, `vsha256h2q_u32`, `vsha256su0q_u32`, `vsha256su1q_u32`
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 3. sha512.aarch64
-
-- **Target:** `sha512.Aarch64`
-- **Similarity:** 0.05
-- **Dependents:** 0
-- **Priority Score:** 50609.5
-- **Functions:** 1/6 matched (target 1)
-- **Missing functions:** `sha512_compress`, `vsha512hq_u64`, `vsha512h2q_u64`, `vsha512su0q_u64`, `vsha512su1q_u64`
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 4. sha256.x86
-
-- **Target:** `sha256.X86`
-- **Similarity:** 0.09
-- **Dependents:** 0
-- **Priority Score:** 20309.1
-- **Functions:** 1/3 matched (target 1)
-- **Missing functions:** `schedule`, `digest_blocks`
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 5. core_api
-
-- **Target:** `sha2.CoreApi`
-- **Similarity:** 0.16
-- **Dependents:** 0
-- **Priority Score:** 1508.4
-- **Functions:** 10/10 matched (target 26)
+- **Priority Score:** 31507.2
+- **Functions:** 10/10 matched (target 12)
 - **Missing functions:** _none_
-- **Types:** 5/5 matched
-- **Missing types:** _none_
+- **Types:** 2/5 matched (target 2)
+- **Missing types:** `BlockSize`, `BufferKind`, `OutputSize`
 
-### 6. sha256.soft
+### 2. consts
 
-- **Target:** `sha256.Soft`
-- **Similarity:** 0.46
-- **Dependents:** 0
-- **Priority Score:** 1405.4
-- **Functions:** 14/14 matched (target 19)
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 7. sha512.soft
-
-- **Target:** `sha512.Soft`
-- **Similarity:** 0.32
-- **Dependents:** 0
-- **Priority Score:** 806.8
-- **Functions:** 8/8 matched (target 13)
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 8. sha512.soft_compact
-
-- **Target:** `sha512.SoftCompact`
-- **Similarity:** 0.36
-- **Dependents:** 0
-- **Priority Score:** 306.4
-- **Functions:** 3/3 matched
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 9. sha256.soft_compact
-
-- **Target:** `sha256.SoftCompact`
-- **Similarity:** 0.37
-- **Dependents:** 0
-- **Priority Score:** 306.3
-- **Functions:** 3/3 matched
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 10. consts
-
-- **Target:** `sha2.Consts`
+- **Target:** `consts.Consts`
 - **Similarity:** 1.00
 - **Dependents:** 0
 - **Priority Score:** 200.0
@@ -139,45 +51,23 @@ Every matched file is listed below with function and type symbol parity.
 - **Types:** 2/2 matched
 - **Missing types:** _none_
 
-### 11. sha512.loongarch64_asm
-
-- **Target:** `sha512.Loongarch64Asm`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 110.0
-- **Functions:** 1/1 matched
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 12. sha256.loongarch64_asm
-
-- **Target:** `sha256.Loongarch64Asm`
-- **Similarity:** 0.00
-- **Dependents:** 0
-- **Priority Score:** 110.0
-- **Functions:** 1/1 matched
-- **Missing functions:** _none_
-- **Types:** 0/0 matched (target 1)
-- **Missing types:** _none_
-
-### 13. sha256
+### 3. sha256
 
 - **Target:** `sha256.Sha256`
-- **Similarity:** 0.14
+- **Similarity:** 0.22
 - **Dependents:** 0
-- **Priority Score:** 108.6
+- **Priority Score:** 107.8
 - **Functions:** 1/1 matched
 - **Missing functions:** _none_
 - **Types:** 0/0 matched
 - **Missing types:** _none_
 
-### 14. sha512
+### 4. sha512
 
 - **Target:** `sha512.Sha512`
-- **Similarity:** 0.14
+- **Similarity:** 0.22
 - **Dependents:** 0
-- **Priority Score:** 108.6
+- **Priority Score:** 107.8
 - **Functions:** 1/1 matched
 - **Missing functions:** _none_
 - **Types:** 0/0 matched
