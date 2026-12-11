@@ -19,6 +19,7 @@ import io.github.kotlinmania.digest.typenum.U32
 import io.github.kotlinmania.digest.typenum.U64
 import io.github.kotlinmania.digest.typenum.Unsigned
 import io.github.kotlinmania.rustlang.core.fmt.Error
+import io.github.kotlinmania.rustlang.core.fmt.Formatter
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.copyFromSlice
 import io.github.kotlinmania.sha2.consts.H256_224
@@ -41,7 +42,13 @@ import io.github.kotlinmania.sha2.sha512.compress512
 public open class Sha256VarCore(
     public var state: State256,
     public var blockLen: ULong,
-) : HashMarker, BlockSizeUser, BufferKindUser, UpdateCore, OutputSizeUser, VariableOutputCore, AlgorithmName {
+) : HashMarker,
+    BlockSizeUser,
+    BufferKindUser,
+    UpdateCore,
+    OutputSizeUser,
+    VariableOutputCore,
+    AlgorithmName {
     public open fun clone(): Sha256VarCore = Sha256VarCore(state, blockLen)
 
     public open fun updateBlocks(blocks: List<Block<Sha256VarCore>>) {
@@ -58,7 +65,11 @@ public open class Sha256VarCore(
         }
     }
 
-    public open fun fmt(f: StringBuilder): Result<Unit, Error> = run { f.append("Sha256VarCore { ... }"); Result.Ok<Unit, Error>(Unit) }
+    public open fun fmt(f: Formatter): Result<Unit, Error> =
+        run {
+            f.writeStr("Sha256VarCore { ... }")
+            Result.Ok<Unit, Error>(Unit)
+        }
 
     public companion object {
         public val TRUNC_SIDE: TruncSide = TruncSide.Left
@@ -68,13 +79,19 @@ public open class Sha256VarCore(
                 when (outputSize) {
                     28 -> H256_224
                     32 -> H256_256
-                    else -> { return Result.Err<Sha256VarCore, InvalidOutputSize>(InvalidOutputSize) }
+                    else -> {
+                        return Result.Err<Sha256VarCore, InvalidOutputSize>(InvalidOutputSize)
+                    }
                 }
             val blockLen = 0
             return Result.Ok<Sha256VarCore, InvalidOutputSize>(Sha256VarCore(state = state, blockLen = blockLen.toULong()))
         }
 
-        public fun writeAlgName(f: StringBuilder): Result<Unit, Error> = run { f.append("Sha256"); Result.Ok<Unit, Error>(Unit) }
+        public fun writeAlgName(f: Formatter): Result<Unit, Error> =
+            run {
+                f.writeStr("Sha256")
+                Result.Ok<Unit, Error>(Unit)
+            }
     }
 }
 
@@ -87,7 +104,13 @@ public open class Sha256VarCore(
 public open class Sha512VarCore(
     public var state: State512,
     public var blockLen: U128,
-) : HashMarker, BlockSizeUser, BufferKindUser, UpdateCore, OutputSizeUser, VariableOutputCore, AlgorithmName {
+) : HashMarker,
+    BlockSizeUser,
+    BufferKindUser,
+    UpdateCore,
+    OutputSizeUser,
+    VariableOutputCore,
+    AlgorithmName {
     public open fun clone(): Sha512VarCore = Sha512VarCore(state, blockLen)
 
     public open fun updateBlocks(blocks: List<Block<Sha512VarCore>>) {
@@ -104,7 +127,11 @@ public open class Sha512VarCore(
         }
     }
 
-    public open fun fmt(f: StringBuilder): Result<Unit, Error> = run { f.append("Sha512VarCore { ... }"); Result.Ok<Unit, Error>(Unit) }
+    public open fun fmt(f: Formatter): Result<Unit, Error> =
+        run {
+            f.writeStr("Sha512VarCore { ... }")
+            Result.Ok<Unit, Error>(Unit)
+        }
 
     public companion object {
         public val TRUNC_SIDE: TruncSide = TruncSide.Left
@@ -116,12 +143,18 @@ public open class Sha512VarCore(
                     32 -> H512_256
                     48 -> H512_384
                     64 -> H512_512
-                    else -> { return Result.Err<Sha512VarCore, InvalidOutputSize>(InvalidOutputSize) }
+                    else -> {
+                        return Result.Err<Sha512VarCore, InvalidOutputSize>(InvalidOutputSize)
+                    }
                 }
             val blockLen = 0
             return Result.Ok<Sha512VarCore, InvalidOutputSize>(Sha512VarCore(state = state, blockLen = blockLen))
         }
 
-        public fun writeAlgName(f: StringBuilder): Result<Unit, Error> = run { f.append("Sha512"); Result.Ok<Unit, Error>(Unit) }
+        public fun writeAlgName(f: Formatter): Result<Unit, Error> =
+            run {
+                f.writeStr("Sha512")
+                Result.Ok<Unit, Error>(Unit)
+            }
     }
 }

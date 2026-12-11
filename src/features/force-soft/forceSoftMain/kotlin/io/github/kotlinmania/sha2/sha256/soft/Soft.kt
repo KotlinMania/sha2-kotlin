@@ -262,7 +262,10 @@ public fun compress(state: UIntArray, blocks: List<UByteArray>) {
     val stateCpy = state1
     for (block in blocks) {
         for ((o, chunk) in (blockU32.zip(block.chunksExact(4)))) {
-            o = run { val bytesTmp0 = chunk; ((bytesTmp0[0].toUInt() shl 24) or (bytesTmp0[1].toUInt() shl 16) or (bytesTmp0[2].toUInt() shl 8) or bytesTmp0[3].toUInt()) }
+            o = run {
+                val bytesTmp0 = chunk
+                ((bytesTmp0[0].toUInt() shl 24) or (bytesTmp0[1].toUInt() shl 16) or (bytesTmp0[2].toUInt() shl 8) or bytesTmp0[3].toUInt())
+            }
         }
         sha256DigestBlockU32(stateCpy, blockU32)
     }

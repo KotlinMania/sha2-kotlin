@@ -12,7 +12,10 @@ internal fun toU64s(block: UByteArray): ULongArray {
     val res = ULongArray(16) { 0uL }
     for (i in 0 until 16) {
         val chunk = ((((block).sliceArray(8 * i until block.size))).sliceArray(0 until 8)).toULongArray()
-        res[i] = run { val bytesTmp0 = chunk; ((bytesTmp0[0].toULong() shl 56) or (bytesTmp0[1].toULong() shl 48) or (bytesTmp0[2].toULong() shl 40) or (bytesTmp0[3].toULong() shl 32) or (bytesTmp0[4].toULong() shl 24) or (bytesTmp0[5].toULong() shl 16) or (bytesTmp0[6].toULong() shl 8) or bytesTmp0[7].toULong()) }
+        res[i] = run {
+            val bytesTmp0 = chunk
+            ((bytesTmp0[0].toULong() shl 56) or (bytesTmp0[1].toULong() shl 48) or (bytesTmp0[2].toULong() shl 40) or (bytesTmp0[3].toULong() shl 32) or (bytesTmp0[4].toULong() shl 24) or (bytesTmp0[5].toULong() shl 16) or (bytesTmp0[6].toULong() shl 8) or bytesTmp0[7].toULong())
+        }
     }
     return res
 }

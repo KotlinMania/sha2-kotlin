@@ -22,6 +22,7 @@ internal fun sha512load(v0: ULongArray, v1: ULongArray): ULongArray = ulongArray
 public fun sha512ScheduleX2(v0: ULongArray, v1: ULongArray, v4to5: ULongArray, v7: ULongArray): ULongArray {
     // sigma 0
     fun sigma0(x: ULong): ULong = ((x shl 63) or (x shr 1)) xor ((x shl 56) or (x shr 8)) xor (x shr 7)
+
     // sigma 1
     fun sigma1(x: ULong): ULong = ((x shl 45) or (x shr 19)) xor ((x shl 3) or (x shr 61)) xor (x shr 6)
     val (w1, w0) = v0
@@ -283,7 +284,10 @@ public fun compress(state: ULongArray, blocks: List<UByteArray>) {
     val stateCpy = state1
     for (block in blocks) {
         for ((o, chunk) in (blockU32.zip(block.chunksExact(8)))) {
-            o = run { val bytesTmp0 = chunk; ((bytesTmp0[0].toULong() shl 56) or (bytesTmp0[1].toULong() shl 48) or (bytesTmp0[2].toULong() shl 40) or (bytesTmp0[3].toULong() shl 32) or (bytesTmp0[4].toULong() shl 24) or (bytesTmp0[5].toULong() shl 16) or (bytesTmp0[6].toULong() shl 8) or bytesTmp0[7].toULong()) }
+            o = run {
+                val bytesTmp0 = chunk
+                ((bytesTmp0[0].toULong() shl 56) or (bytesTmp0[1].toULong() shl 48) or (bytesTmp0[2].toULong() shl 40) or (bytesTmp0[3].toULong() shl 32) or (bytesTmp0[4].toULong() shl 24) or (bytesTmp0[5].toULong() shl 16) or (bytesTmp0[6].toULong() shl 8) or bytesTmp0[7].toULong())
+            }
         }
         sha512DigestBlockU64(stateCpy, blockU32)
     }

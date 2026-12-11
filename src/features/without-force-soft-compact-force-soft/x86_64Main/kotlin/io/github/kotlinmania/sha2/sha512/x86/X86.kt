@@ -5,9 +5,9 @@ package io.github.kotlinmania.sha2.sha512.x86
 
 import io.github.kotlinmania.avx2cpuid.get
 import io.github.kotlinmania.rustlang.core.arch.x8664.*
+import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveArrayLayouts
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
-import io.github.kotlinmania.rustlang.core.mem.UnresolvedTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.asPtr
 import io.github.kotlinmania.rustlang.core.mem.constPtrFromRustCast
 import io.github.kotlinmania.rustlang.core.mem.rustDerefPtr
@@ -70,35 +70,35 @@ internal fun sha512CompressX8664Avx(state: ULongArray, block: UByteArray) {
 
 internal fun loadDataAvx(x: List<M128i>, ms: MsgSchedule, data: ConstPtr) {
     val mask = mmSetrEpi32(0x04050607, 0x00010203, 0x0c0d0e0f, 0x08090a0b)
-    x[0] = mmLoaduSi128(data.add(0, UnresolvedTypeLayout<M128i>()))
+    x[0] = mmLoaduSi128(data.add(0, NativeHandleTypeLayout<M128i>()))
     x[0] = mmShuffleEpi8(x[0], mask)
     val y = mmAddEpi64(x[0], mmLoaduSi128(constPtrFromRustCast(K64[2 * 0])))
     ms[0] = y
-    x[1] = mmLoaduSi128(data.add(1, UnresolvedTypeLayout<M128i>()))
+    x[1] = mmLoaduSi128(data.add(1, NativeHandleTypeLayout<M128i>()))
     x[1] = mmShuffleEpi8(x[1], mask)
     val y1 = mmAddEpi64(x[1], mmLoaduSi128(constPtrFromRustCast(K64[2 * 1])))
     ms[1] = y1
-    x[2] = mmLoaduSi128(data.add(2, UnresolvedTypeLayout<M128i>()))
+    x[2] = mmLoaduSi128(data.add(2, NativeHandleTypeLayout<M128i>()))
     x[2] = mmShuffleEpi8(x[2], mask)
     val y2 = mmAddEpi64(x[2], mmLoaduSi128(constPtrFromRustCast(K64[2 * 2])))
     ms[2] = y2
-    x[3] = mmLoaduSi128(data.add(3, UnresolvedTypeLayout<M128i>()))
+    x[3] = mmLoaduSi128(data.add(3, NativeHandleTypeLayout<M128i>()))
     x[3] = mmShuffleEpi8(x[3], mask)
     val y3 = mmAddEpi64(x[3], mmLoaduSi128(constPtrFromRustCast(K64[2 * 3])))
     ms[3] = y3
-    x[4] = mmLoaduSi128(data.add(4, UnresolvedTypeLayout<M128i>()))
+    x[4] = mmLoaduSi128(data.add(4, NativeHandleTypeLayout<M128i>()))
     x[4] = mmShuffleEpi8(x[4], mask)
     val y4 = mmAddEpi64(x[4], mmLoaduSi128(constPtrFromRustCast(K64[2 * 4])))
     ms[4] = y4
-    x[5] = mmLoaduSi128(data.add(5, UnresolvedTypeLayout<M128i>()))
+    x[5] = mmLoaduSi128(data.add(5, NativeHandleTypeLayout<M128i>()))
     x[5] = mmShuffleEpi8(x[5], mask)
     val y5 = mmAddEpi64(x[5], mmLoaduSi128(constPtrFromRustCast(K64[2 * 5])))
     ms[5] = y5
-    x[6] = mmLoaduSi128(data.add(6, UnresolvedTypeLayout<M128i>()))
+    x[6] = mmLoaduSi128(data.add(6, NativeHandleTypeLayout<M128i>()))
     x[6] = mmShuffleEpi8(x[6], mask)
     val y6 = mmAddEpi64(x[6], mmLoaduSi128(constPtrFromRustCast(K64[2 * 6])))
     ms[6] = y6
-    x[7] = mmLoaduSi128(data.add(7, UnresolvedTypeLayout<M128i>()))
+    x[7] = mmLoaduSi128(data.add(7, NativeHandleTypeLayout<M128i>()))
     x[7] = mmShuffleEpi8(x[7], mask)
     val y7 = mmAddEpi64(x[7], mmLoaduSi128(constPtrFromRustCast(K64[2 * 7])))
     ms[7] = y7
@@ -106,57 +106,57 @@ internal fun loadDataAvx(x: List<M128i>, ms: MsgSchedule, data: ConstPtr) {
 
 internal fun loadDataAvx2(x: List<M256i>, ms: MsgSchedule, t2: RoundStates, data: ConstPtr) {
     val mask = mm256SetEpi64x(0x08090A0B0C0D0E0FL, 0x0001020304050607L, 0x08090A0B0C0D0E0FL, 0x0001020304050607L)
-    x[0] = mm256Insertf128Si256(x[0], mmLoaduSi128(data.add((8 + 0).toInt(), UnresolvedTypeLayout<M128i>())), 1)
-    x[0] = mm256Insertf128Si256(x[0], mmLoaduSi128(data.add(0, UnresolvedTypeLayout<M128i>())), 0)
+    x[0] = mm256Insertf128Si256(x[0], mmLoaduSi128(data.add((8 + 0).toInt(), NativeHandleTypeLayout<M128i>())), 1)
+    x[0] = mm256Insertf128Si256(x[0], mmLoaduSi128(data.add(0, NativeHandleTypeLayout<M128i>())), 0)
     x[0] = mm256ShuffleEpi8(x[0], mask)
     val t = mmLoaduSi128(K64.asPtr().add((0 * 2).toInt(), PrimitiveLayouts.U64))
     val y = mm256AddEpi64(x[0], mm256SetM128i(t, t))
     ms[0] = mm256Extracti128Si256(y, 0)
     t2[0] = mm256Extracti128Si256(y, 1)
-    x[1] = mm256Insertf128Si256(x[1], mmLoaduSi128(data.add((8 + 1).toInt(), UnresolvedTypeLayout<M128i>())), 1)
-    x[1] = mm256Insertf128Si256(x[1], mmLoaduSi128(data.add(1, UnresolvedTypeLayout<M128i>())), 0)
+    x[1] = mm256Insertf128Si256(x[1], mmLoaduSi128(data.add((8 + 1).toInt(), NativeHandleTypeLayout<M128i>())), 1)
+    x[1] = mm256Insertf128Si256(x[1], mmLoaduSi128(data.add(1, NativeHandleTypeLayout<M128i>())), 0)
     x[1] = mm256ShuffleEpi8(x[1], mask)
     val t1 = mmLoaduSi128(K64.asPtr().add((1 * 2).toInt(), PrimitiveLayouts.U64))
     val y1 = mm256AddEpi64(x[1], mm256SetM128i(t1, t1))
     ms[1] = mm256Extracti128Si256(y1, 0)
     t2[1] = mm256Extracti128Si256(y1, 1)
-    x[2] = mm256Insertf128Si256(x[2], mmLoaduSi128(data.add((8 + 2).toInt(), UnresolvedTypeLayout<M128i>())), 1)
-    x[2] = mm256Insertf128Si256(x[2], mmLoaduSi128(data.add(2, UnresolvedTypeLayout<M128i>())), 0)
+    x[2] = mm256Insertf128Si256(x[2], mmLoaduSi128(data.add((8 + 2).toInt(), NativeHandleTypeLayout<M128i>())), 1)
+    x[2] = mm256Insertf128Si256(x[2], mmLoaduSi128(data.add(2, NativeHandleTypeLayout<M128i>())), 0)
     x[2] = mm256ShuffleEpi8(x[2], mask)
     val t3 = mmLoaduSi128(K64.asPtr().add((2 * 2).toInt(), PrimitiveLayouts.U64))
     val y2 = mm256AddEpi64(x[2], mm256SetM128i(t3, t3))
     ms[2] = mm256Extracti128Si256(y2, 0)
     t2[2] = mm256Extracti128Si256(y2, 1)
-    x[3] = mm256Insertf128Si256(x[3], mmLoaduSi128(data.add((8 + 3).toInt(), UnresolvedTypeLayout<M128i>())), 1)
-    x[3] = mm256Insertf128Si256(x[3], mmLoaduSi128(data.add(3, UnresolvedTypeLayout<M128i>())), 0)
+    x[3] = mm256Insertf128Si256(x[3], mmLoaduSi128(data.add((8 + 3).toInt(), NativeHandleTypeLayout<M128i>())), 1)
+    x[3] = mm256Insertf128Si256(x[3], mmLoaduSi128(data.add(3, NativeHandleTypeLayout<M128i>())), 0)
     x[3] = mm256ShuffleEpi8(x[3], mask)
     val t4 = mmLoaduSi128(K64.asPtr().add((3 * 2).toInt(), PrimitiveLayouts.U64))
     val y3 = mm256AddEpi64(x[3], mm256SetM128i(t4, t4))
     ms[3] = mm256Extracti128Si256(y3, 0)
     t2[3] = mm256Extracti128Si256(y3, 1)
-    x[4] = mm256Insertf128Si256(x[4], mmLoaduSi128(data.add((8 + 4).toInt(), UnresolvedTypeLayout<M128i>())), 1)
-    x[4] = mm256Insertf128Si256(x[4], mmLoaduSi128(data.add(4, UnresolvedTypeLayout<M128i>())), 0)
+    x[4] = mm256Insertf128Si256(x[4], mmLoaduSi128(data.add((8 + 4).toInt(), NativeHandleTypeLayout<M128i>())), 1)
+    x[4] = mm256Insertf128Si256(x[4], mmLoaduSi128(data.add(4, NativeHandleTypeLayout<M128i>())), 0)
     x[4] = mm256ShuffleEpi8(x[4], mask)
     val t5 = mmLoaduSi128(K64.asPtr().add((4 * 2).toInt(), PrimitiveLayouts.U64))
     val y4 = mm256AddEpi64(x[4], mm256SetM128i(t5, t5))
     ms[4] = mm256Extracti128Si256(y4, 0)
     t2[4] = mm256Extracti128Si256(y4, 1)
-    x[5] = mm256Insertf128Si256(x[5], mmLoaduSi128(data.add((8 + 5).toInt(), UnresolvedTypeLayout<M128i>())), 1)
-    x[5] = mm256Insertf128Si256(x[5], mmLoaduSi128(data.add(5, UnresolvedTypeLayout<M128i>())), 0)
+    x[5] = mm256Insertf128Si256(x[5], mmLoaduSi128(data.add((8 + 5).toInt(), NativeHandleTypeLayout<M128i>())), 1)
+    x[5] = mm256Insertf128Si256(x[5], mmLoaduSi128(data.add(5, NativeHandleTypeLayout<M128i>())), 0)
     x[5] = mm256ShuffleEpi8(x[5], mask)
     val t6 = mmLoaduSi128(K64.asPtr().add((5 * 2).toInt(), PrimitiveLayouts.U64))
     val y5 = mm256AddEpi64(x[5], mm256SetM128i(t6, t6))
     ms[5] = mm256Extracti128Si256(y5, 0)
     t2[5] = mm256Extracti128Si256(y5, 1)
-    x[6] = mm256Insertf128Si256(x[6], mmLoaduSi128(data.add((8 + 6).toInt(), UnresolvedTypeLayout<M128i>())), 1)
-    x[6] = mm256Insertf128Si256(x[6], mmLoaduSi128(data.add(6, UnresolvedTypeLayout<M128i>())), 0)
+    x[6] = mm256Insertf128Si256(x[6], mmLoaduSi128(data.add((8 + 6).toInt(), NativeHandleTypeLayout<M128i>())), 1)
+    x[6] = mm256Insertf128Si256(x[6], mmLoaduSi128(data.add(6, NativeHandleTypeLayout<M128i>())), 0)
     x[6] = mm256ShuffleEpi8(x[6], mask)
     val t7 = mmLoaduSi128(K64.asPtr().add((6 * 2).toInt(), PrimitiveLayouts.U64))
     val y6 = mm256AddEpi64(x[6], mm256SetM128i(t7, t7))
     ms[6] = mm256Extracti128Si256(y6, 0)
     t2[6] = mm256Extracti128Si256(y6, 1)
-    x[7] = mm256Insertf128Si256(x[7], mmLoaduSi128(data.add((8 + 7).toInt(), UnresolvedTypeLayout<M128i>())), 1)
-    x[7] = mm256Insertf128Si256(x[7], mmLoaduSi128(data.add(7, UnresolvedTypeLayout<M128i>())), 0)
+    x[7] = mm256Insertf128Si256(x[7], mmLoaduSi128(data.add((8 + 7).toInt(), NativeHandleTypeLayout<M128i>())), 1)
+    x[7] = mm256Insertf128Si256(x[7], mmLoaduSi128(data.add(7, NativeHandleTypeLayout<M128i>())), 0)
     x[7] = mm256ShuffleEpi8(x[7], mask)
     val t8 = mmLoaduSi128(K64.asPtr().add((7 * 2).toInt(), PrimitiveLayouts.U64))
     val y7 = mm256AddEpi64(x[7], mm256SetM128i(t8, t8))
@@ -214,6 +214,7 @@ internal fun processSecondBlock(currentState: State, t2: RoundStates) {
 
 internal fun shaRound(s: State, x: ULong) {
     // Choose, MD5F, SHA1C
+
     // Majority, SHA1M
     val t = x.wrappingAdd(s[7]).wrappingAdd(s[4].rotateRight(14u) xor s[4].rotateRight(18u) xor s[4].rotateRight(41u)).wrappingAdd(s[6] xor (s[4] and (s[5] xor s[6])))
     s[7] = t.wrappingAdd(s[0].rotateRight(28u) xor s[0].rotateRight(34u) xor s[0].rotateRight(39u)).wrappingAdd((s[0] and s[1]) xor (s[0] and s[2]) xor (s[1] and s[2]))

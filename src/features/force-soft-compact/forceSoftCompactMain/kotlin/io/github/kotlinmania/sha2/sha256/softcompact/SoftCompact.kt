@@ -12,7 +12,10 @@ internal fun toU32s(block: UByteArray): UIntArray {
     val res = UIntArray(16) { 0u }
     for (i in 0 until 16) {
         val chunk = ((((block).sliceArray(4 * i until block.size))).sliceArray(0 until 4)).toUIntArray()
-        res[i] = run { val bytesTmp0 = chunk; ((bytesTmp0[0].toUInt() shl 24) or (bytesTmp0[1].toUInt() shl 16) or (bytesTmp0[2].toUInt() shl 8) or bytesTmp0[3].toUInt()) }
+        res[i] = run {
+            val bytesTmp0 = chunk
+            ((bytesTmp0[0].toUInt() shl 24) or (bytesTmp0[1].toUInt() shl 16) or (bytesTmp0[2].toUInt() shl 8) or bytesTmp0[3].toUInt())
+        }
     }
     return res
 }

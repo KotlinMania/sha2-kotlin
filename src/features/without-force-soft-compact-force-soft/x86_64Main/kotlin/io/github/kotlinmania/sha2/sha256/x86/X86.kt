@@ -4,7 +4,7 @@
 package io.github.kotlinmania.sha2.sha256.x86
 
 import io.github.kotlinmania.rustlang.core.arch.x8664.*
-import io.github.kotlinmania.rustlang.core.mem.UnresolvedTypeLayout
+import io.github.kotlinmania.rustlang.core.mem.NativeHandleTypeLayout
 import io.github.kotlinmania.rustlang.core.mem.asMutPtr
 import io.github.kotlinmania.rustlang.core.mem.asPtr
 import io.github.kotlinmania.rustlang.core.ptr.ConstPtr
@@ -29,8 +29,8 @@ internal fun schedule(v0: M128i, v1: M128i, v2: M128i, v3: M128i): M128i {
 internal fun digestBlocks(state: UIntArray, blocks: List<UByteArray>) {
     val mask: M128i = mmSetEpi64x(0x0C0D0E0F08090A0BuL.toLong(), 0x0405060700010203uL.toLong())
     val statePtr = (state.asPtr()).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }
-    val dcba = mmLoaduSi128(statePtr.add(0, UnresolvedTypeLayout<M128i>()))
-    val efgh = mmLoaduSi128(statePtr.add(1, UnresolvedTypeLayout<M128i>()))
+    val dcba = mmLoaduSi128(statePtr.add(0, NativeHandleTypeLayout<M128i>()))
+    val efgh = mmLoaduSi128(statePtr.add(1, NativeHandleTypeLayout<M128i>()))
     val cdab = mmShuffleEpi32(dcba, 0xB1)
     val efgh1 = mmShuffleEpi32(efgh, 0x1B)
     var abef = mmAlignrEpi8(cdab, efgh1, 8)
@@ -39,10 +39,10 @@ internal fun digestBlocks(state: UIntArray, blocks: List<UByteArray>) {
         val abefSave = abef
         val cdghSave = cdgh
         val dataPtr = (block.asPtr()).let { ptrSrc -> ConstPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }
-        var w0 = mmShuffleEpi8(mmLoaduSi128(dataPtr.add(0, UnresolvedTypeLayout<M128i>())), mask)
-        var w1 = mmShuffleEpi8(mmLoaduSi128(dataPtr.add(1, UnresolvedTypeLayout<M128i>())), mask)
-        var w2 = mmShuffleEpi8(mmLoaduSi128(dataPtr.add(2, UnresolvedTypeLayout<M128i>())), mask)
-        var w3 = mmShuffleEpi8(mmLoaduSi128(dataPtr.add(3, UnresolvedTypeLayout<M128i>())), mask)
+        var w0 = mmShuffleEpi8(mmLoaduSi128(dataPtr.add(0, NativeHandleTypeLayout<M128i>())), mask)
+        var w1 = mmShuffleEpi8(mmLoaduSi128(dataPtr.add(1, NativeHandleTypeLayout<M128i>())), mask)
+        var w2 = mmShuffleEpi8(mmLoaduSi128(dataPtr.add(2, NativeHandleTypeLayout<M128i>())), mask)
+        var w3 = mmShuffleEpi8(mmLoaduSi128(dataPtr.add(3, NativeHandleTypeLayout<M128i>())), mask)
         var w4: M128i
         run {
             val k = K32X4[0]
@@ -216,8 +216,8 @@ internal fun digestBlocks(state: UIntArray, blocks: List<UByteArray>) {
     val dcba1 = mmBlendEpi16(feba, dchg, 0xF0)
     val hgef = mmAlignrEpi8(dchg, feba, 8)
     val statePtrMut = (state.asMutPtr()).let { ptrSrc -> MutPtr(ptrSrc.rawAddress, ptrSrc.rawMeta) }
-    mmStoreuSi128(statePtrMut.add(0, UnresolvedTypeLayout<M128i>()), dcba1)
-    mmStoreuSi128(statePtrMut.add(1, UnresolvedTypeLayout<M128i>()), hgef)
+    mmStoreuSi128(statePtrMut.add(0, NativeHandleTypeLayout<M128i>()), dcba1)
+    mmStoreuSi128(statePtrMut.add(1, NativeHandleTypeLayout<M128i>()), hgef)
 }
 
 public fun compress(state: UIntArray, blocks: List<UByteArray>) {

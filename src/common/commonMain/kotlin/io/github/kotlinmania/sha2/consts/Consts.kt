@@ -19,7 +19,25 @@ public val K32: UIntArray = uintArrayOf(0x428a2f98u, 0x71374491u, 0xb5c0fbcfu, 0
 /**
  * Constants necessary for SHA-256 family of digests.
  */
-public val K32X4: List<UIntArray> = listOf(uintArrayOf(K32[3], K32[2], K32[1], K32[0]), uintArrayOf(K32[7], K32[6], K32[5], K32[4]), uintArrayOf(K32[11], K32[10], K32[9], K32[8]), uintArrayOf(K32[15], K32[14], K32[13], K32[12]), uintArrayOf(K32[19], K32[18], K32[17], K32[16]), uintArrayOf(K32[23], K32[22], K32[21], K32[20]), uintArrayOf(K32[27], K32[26], K32[25], K32[24]), uintArrayOf(K32[31], K32[30], K32[29], K32[28]), uintArrayOf(K32[35], K32[34], K32[33], K32[32]), uintArrayOf(K32[39], K32[38], K32[37], K32[36]), uintArrayOf(K32[43], K32[42], K32[41], K32[40]), uintArrayOf(K32[47], K32[46], K32[45], K32[44]), uintArrayOf(K32[51], K32[50], K32[49], K32[48]), uintArrayOf(K32[55], K32[54], K32[53], K32[52]), uintArrayOf(K32[59], K32[58], K32[57], K32[56]), uintArrayOf(K32[63], K32[62], K32[61], K32[60]))
+public val K32X4: List<UIntArray> =
+    listOf(
+        uintArrayOf(K32[3], K32[2], K32[1], K32[0]),
+        uintArrayOf(K32[7], K32[6], K32[5], K32[4]),
+        uintArrayOf(K32[11], K32[10], K32[9], K32[8]),
+        uintArrayOf(K32[15], K32[14], K32[13], K32[12]),
+        uintArrayOf(K32[19], K32[18], K32[17], K32[16]),
+        uintArrayOf(K32[23], K32[22], K32[21], K32[20]),
+        uintArrayOf(K32[27], K32[26], K32[25], K32[24]),
+        uintArrayOf(K32[31], K32[30], K32[29], K32[28]),
+        uintArrayOf(K32[35], K32[34], K32[33], K32[32]),
+        uintArrayOf(K32[39], K32[38], K32[37], K32[36]),
+        uintArrayOf(K32[43], K32[42], K32[41], K32[40]),
+        uintArrayOf(K32[47], K32[46], K32[45], K32[44]),
+        uintArrayOf(K32[51], K32[50], K32[49], K32[48]),
+        uintArrayOf(K32[55], K32[54], K32[53], K32[52]),
+        uintArrayOf(K32[59], K32[58], K32[57], K32[56]),
+        uintArrayOf(K32[63], K32[62], K32[61], K32[60]),
+    )
 
 /**
  * Constants necessary for SHA-512 family of digests.
@@ -29,7 +47,49 @@ public val K64: ULongArray = ulongArrayOf(0x428a2f98d728ae22uL, 0x7137449123ef65
 /**
  * Constants necessary for SHA-512 family of digests.
  */
-public val K64X2: List<ULongArray> = listOf(ulongArrayOf(K64[1], K64[0]), ulongArrayOf(K64[3], K64[2]), ulongArrayOf(K64[5], K64[4]), ulongArrayOf(K64[7], K64[6]), ulongArrayOf(K64[9], K64[8]), ulongArrayOf(K64[11], K64[10]), ulongArrayOf(K64[13], K64[12]), ulongArrayOf(K64[15], K64[14]), ulongArrayOf(K64[17], K64[16]), ulongArrayOf(K64[19], K64[18]), ulongArrayOf(K64[21], K64[20]), ulongArrayOf(K64[23], K64[22]), ulongArrayOf(K64[25], K64[24]), ulongArrayOf(K64[27], K64[26]), ulongArrayOf(K64[29], K64[28]), ulongArrayOf(K64[31], K64[30]), ulongArrayOf(K64[33], K64[32]), ulongArrayOf(K64[35], K64[34]), ulongArrayOf(K64[37], K64[36]), ulongArrayOf(K64[39], K64[38]), ulongArrayOf(K64[41], K64[40]), ulongArrayOf(K64[43], K64[42]), ulongArrayOf(K64[45], K64[44]), ulongArrayOf(K64[47], K64[46]), ulongArrayOf(K64[49], K64[48]), ulongArrayOf(K64[51], K64[50]), ulongArrayOf(K64[53], K64[52]), ulongArrayOf(K64[55], K64[54]), ulongArrayOf(K64[57], K64[56]), ulongArrayOf(K64[59], K64[58]), ulongArrayOf(K64[61], K64[60]), ulongArrayOf(K64[63], K64[62]), ulongArrayOf(K64[65], K64[64]), ulongArrayOf(K64[67], K64[66]), ulongArrayOf(K64[69], K64[68]), ulongArrayOf(K64[71], K64[70]), ulongArrayOf(K64[73], K64[72]), ulongArrayOf(K64[75], K64[74]), ulongArrayOf(K64[77], K64[76]), ulongArrayOf(K64[79], K64[78]))
+public val K64X2: List<ULongArray> =
+    listOf(
+        ulongArrayOf(K64[1], K64[0]),
+        ulongArrayOf(K64[3], K64[2]),
+        ulongArrayOf(K64[5], K64[4]),
+        ulongArrayOf(K64[7], K64[6]),
+        ulongArrayOf(K64[9], K64[8]),
+        ulongArrayOf(K64[11], K64[10]),
+        ulongArrayOf(K64[13], K64[12]),
+        ulongArrayOf(K64[15], K64[14]),
+        ulongArrayOf(K64[17], K64[16]),
+        ulongArrayOf(K64[19], K64[18]),
+        ulongArrayOf(K64[21], K64[20]),
+        ulongArrayOf(K64[23], K64[22]),
+        ulongArrayOf(K64[25], K64[24]),
+        ulongArrayOf(K64[27], K64[26]),
+        ulongArrayOf(K64[29], K64[28]),
+        ulongArrayOf(K64[31], K64[30]),
+        ulongArrayOf(K64[33], K64[32]),
+        ulongArrayOf(K64[35], K64[34]),
+        ulongArrayOf(K64[37], K64[36]),
+        ulongArrayOf(K64[39], K64[38]),
+        ulongArrayOf(K64[41], K64[40]),
+        ulongArrayOf(K64[43], K64[42]),
+        ulongArrayOf(K64[45], K64[44]),
+        ulongArrayOf(K64[47], K64[46]),
+        ulongArrayOf(K64[49], K64[48]),
+        ulongArrayOf(K64[51], K64[50]),
+        ulongArrayOf(K64[53], K64[52]),
+        ulongArrayOf(K64[55], K64[54]),
+        ulongArrayOf(K64[57], K64[56]),
+        ulongArrayOf(K64[59], K64[58]),
+        ulongArrayOf(K64[61], K64[60]),
+        ulongArrayOf(K64[63], K64[62]),
+        ulongArrayOf(K64[65], K64[64]),
+        ulongArrayOf(K64[67], K64[66]),
+        ulongArrayOf(K64[69], K64[68]),
+        ulongArrayOf(K64[71], K64[70]),
+        ulongArrayOf(K64[73], K64[72]),
+        ulongArrayOf(K64[75], K64[74]),
+        ulongArrayOf(K64[77], K64[76]),
+        ulongArrayOf(K64[79], K64[78]),
+    )
 
 public val H256_224: State256 = uintArrayOf(0xc1059ed8u, 0x367cd507u, 0x3070dd17u, 0xf70e5939u, 0xffc00b31u, 0x68581511u, 0x64f98fa7u, 0xbefa4fa4u)
 
